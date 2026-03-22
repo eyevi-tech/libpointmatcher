@@ -37,7 +37,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 #include "PointMatcher.h"
 #include "utils/octree.h"
 
-#include <unordered_map>
+#include "absl/container/flat_hash_map.h"
 
 /*!
  * \class OctreeGridDataPointsFilter
@@ -94,7 +94,7 @@ public:
 
 		//Build map of (old index to new index), 
 		// in case we sample pts at the beginning of the point cloud
-		std::unordered_map<std::size_t, std::size_t> mapidx;
+		absl::flat_hash_map<std::size_t, std::size_t> mapidx;
 
 		FirstPtsSampler(DataPoints& dp);
 		virtual ~FirstPtsSampler(){}

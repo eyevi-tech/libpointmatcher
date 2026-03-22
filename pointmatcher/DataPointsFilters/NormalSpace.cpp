@@ -36,7 +36,7 @@ SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #include <algorithm>
 #include <vector>
-#include <unordered_map>
+#include "absl/container/flat_hash_map.h"
 #include <random>
 #include <ciso646>
 #include <cmath>
@@ -146,7 +146,7 @@ void NormalSpaceDataPointsFilter<T>::inPlaceFilter(DataPoints& cloud)
 
 	//TODO: evaluate performances between this solution and sorting the indexes
 	// We build map of (old index to new index), in case we sample pts at the begining of the pointcloud
-	std::unordered_map<std::size_t, std::size_t> mapidx;
+	absl::flat_hash_map<std::size_t, std::size_t> mapidx;
 	std::size_t idx = 0;
 	
 	///(4) Sample the point cloud

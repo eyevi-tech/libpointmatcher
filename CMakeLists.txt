@@ -206,6 +206,11 @@ endif()
 
 
 #--------------------
+# DEPENDENCY: abseil
+#--------------------
+find_package(absl REQUIRED)
+
+#--------------------
 # DEPENDENCY: yaml-cpp
 #--------------------
 
@@ -379,6 +384,7 @@ else()
   target_link_libraries(pointmatcher PRIVATE ${libnabo_LIBRARIES})
 endif()
 target_link_libraries(pointmatcher PRIVATE ${EXTERNAL_LIBS})
+target_link_libraries(pointmatcher PRIVATE absl::flat_hash_map)
 if (EXTRA_DEPS)
 	add_dependencies(pointmatcher ${EXTRA_DEPS})
 endif()
